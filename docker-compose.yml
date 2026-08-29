@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: airtrive
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/airtrive?schema=public
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production}
+      JWT_EXPIRES_IN: 1h
+      CORS_ORIGIN: '*'
+      MAX_FILE_SIZE: 10485760
+      ALLOWED_MIME_TYPES: image/png,image/jpeg,image/gif,application/pdf,text/plain
+      STORAGE_DIR: storage/attachments
+    depends_on:
+      - postgres
+    volumes:
+      - ./storage/attachments:/app/storage/attachments
+
+volumes:
+  postgres_data:

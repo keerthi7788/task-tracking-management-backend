@@ -1,0 +1,17 @@
+node_modules/
+dist/
+vendor/
+.env
+.env.local
+.env.*.local
+coverage/
+logs/
+storage/attachments/
+storage/test-attachments/
+package-lock.json
+*.log
+.DS_Store
+.vscode/
+.idea/
+PRD.md
+AGENTS.md
