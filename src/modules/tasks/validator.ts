@@ -4,7 +4,7 @@ import { Pagination } from '../../constants/pagination';
 
 const allowedSortFields = ['createdAt', 'updatedAt', 'dueDate', 'title', 'status'] as const;
 
-const taskIdParams = {
+export const taskIdParams = {
   params: z.object({
     taskId: z.string().uuid(),
   }),

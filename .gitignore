@@ -8,7 +8,6 @@ coverage/
 logs/
 storage/attachments/
 storage/test-attachments/
-package-lock.json
 *.log
 .DS_Store
 .vscode/

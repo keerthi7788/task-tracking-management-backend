@@ -8,7 +8,9 @@ const envSchema = z.object({
   JWT_EXPIRES_IN: z.string().default('1h'),
   CORS_ORIGIN: z.string().default('*'),
   MAX_FILE_SIZE: z.coerce.number().default(10 * 1024 * 1024),
-  ALLOWED_MIME_TYPES: z.string().default('image/png,image/jpeg,image/gif,application/pdf,text/plain'),
+  ALLOWED_MIME_TYPES: z
+    .string()
+    .default('image/png,image/jpeg,image/gif,application/pdf,text/plain'),
   STORAGE_DIR: z.string().default('storage/attachments'),
 });
 

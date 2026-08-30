@@ -10,7 +10,12 @@ export const getProfile = async (userId: string) => {
   return user;
 };
 
-export const updateProfile = async (
-  userId: string,
-  data: { name?: string; email?: string },
-) => repository.update(userId, data);
+export const updateProfile = async (userId: string, data: { name?: string; email?: string }) => {
+  if (data.email) {
+    const existing = await repository.findByEmail(data.email);
+    if (existing && existing.id !== userId) {
+      throw new AppError(ErrorCode.CONFLICT, 'Email already in use', 409);
+    }
+  }
+  return repository.update(userId, data);
+};

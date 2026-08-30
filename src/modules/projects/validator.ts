@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-const projectIdParam = {
+export const projectIdParam = {
   params: z.object({
     projectId: z.string().uuid(),
   }),

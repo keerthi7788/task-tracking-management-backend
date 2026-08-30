@@ -14,6 +14,12 @@ export const findById = (id: string) =>
     select: publicUserSelect,
   });
 
+export const findByEmail = (email: string) =>
+  prisma.user.findUnique({
+    where: { email },
+    select: publicUserSelect,
+  });
+
 export const update = (id: string, data: { name?: string; email?: string }) =>
   prisma.user.update({
     where: { id },

@@ -3,7 +3,7 @@ import { authenticate } from '../../middleware/auth';
 import { validate } from '../../middleware/validate';
 import { asyncHandler } from '../../utils/route';
 import * as service from './service';
-import { createProjectSchema, updateProjectSchema } from './validator';
+import { createProjectSchema, updateProjectSchema, projectIdParam } from './validator';
 import memberRoutes from './members/routes';
 import taskRoutes from '../tasks/routes';
 
@@ -30,6 +30,7 @@ router.get(
 
 router.get(
   '/:projectId',
+  validate(projectIdParam),
   asyncHandler(async (req, res) => {
     const project = await service.getProject(req.user!.id, req.params.projectId);
     res.json(project);
@@ -47,6 +48,7 @@ router.patch(
 
 router.delete(
   '/:projectId',
+  validate(projectIdParam),
   asyncHandler(async (req, res) => {
     await service.deleteProject(req.user!.id, req.params.projectId);
     res.status(204).send();
