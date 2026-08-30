@@ -7,7 +7,9 @@ import { prisma } from '../services/prisma';
 export const authenticate = async (req: Request, _res: Response, next: NextFunction) => {
   const header = req.headers.authorization;
   if (!header?.startsWith('Bearer ')) {
-    return next(new AppError(ErrorCode.UNAUTHORIZED, 'Missing or invalid authorization header', 401));
+    return next(
+      new AppError(ErrorCode.UNAUTHORIZED, 'Missing or invalid authorization header', 401),
+    );
   }
 
   const token = header.split(' ')[1];

@@ -6,8 +6,12 @@ export const attachmentIdParams = {
   }),
 };
 
-export const createAttachmentSchema = {
+export const taskIdParams = {
   params: z.object({
     taskId: z.string().uuid(),
   }),
+};
+
+export const createAttachmentSchema = {
+  ...taskIdParams,
 };

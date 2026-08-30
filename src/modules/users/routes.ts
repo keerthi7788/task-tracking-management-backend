@@ -32,7 +32,10 @@ router.get(
   '/tasks',
   validate(myTaskQuerySchema),
   asyncHandler(async (req, res) => {
-    const result = await taskService.listMyTasks(req.user!.id, req.query as any);
+    const result = await taskService.listMyTasks(
+      req.user!.id,
+      req.query as unknown as Parameters<typeof taskService.listMyTasks>[1],
+    );
     res.json(result);
   }),
 );

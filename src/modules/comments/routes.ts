@@ -3,7 +3,7 @@ import { authenticate } from '../../middleware/auth';
 import { validate } from '../../middleware/validate';
 import { asyncHandler } from '../../utils/route';
 import * as service from './service';
-import { updateCommentSchema } from './validator';
+import { commentIdParams, updateCommentSchema } from './validator';
 
 const router = Router();
 
@@ -20,6 +20,7 @@ router.patch(
 
 router.delete(
   '/:commentId',
+  validate(commentIdParams),
   asyncHandler(async (req, res) => {
     await service.deleteComment(req.user!.id, req.params.commentId);
     res.status(204).send();

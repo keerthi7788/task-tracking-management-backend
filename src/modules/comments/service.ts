@@ -5,11 +5,7 @@ import { AppError } from '../../utils/errors';
 import { ErrorCode } from '../../constants/errors';
 import { ProjectRole } from '@prisma/client';
 
-export const createComment = async (
-  userId: string,
-  taskId: string,
-  data: { content: string },
-) => {
+export const createComment = async (userId: string, taskId: string, data: { content: string }) => {
   const task = await getTask(userId, taskId);
   return repository.create({ taskId: task.id, authorId: userId, content: data.content });
 };

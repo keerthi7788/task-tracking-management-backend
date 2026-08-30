@@ -12,10 +12,14 @@ export const commentIdParams = {
   }),
 };
 
-export const createCommentSchema = {
+export const taskIdParams = {
   params: z.object({
     taskId: z.string().uuid(),
   }),
+};
+
+export const createCommentSchema = {
+  ...taskIdParams,
   ...commentBodySchema,
 };
 

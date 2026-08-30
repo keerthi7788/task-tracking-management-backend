@@ -1,9 +1,8 @@
 import { ProjectRole, TaskStatus } from '@prisma/client';
 import * as repository from './repository';
-import { getMembership, requireProjectAccess, requireProjectOwner } from '../../services/authorization';
+import { getMembership, requireProjectAccess } from '../../services/authorization';
 import { AppError } from '../../utils/errors';
 import { ErrorCode } from '../../constants/errors';
-import { Pagination } from '../../constants/pagination';
 
 const allowedSortFields = ['createdAt', 'updatedAt', 'dueDate', 'title', 'status'];
 
@@ -113,19 +112,19 @@ export const updateTask = async (
   }
   return repository.update(taskId, {
     ...data,
-    description: data.description ?? null,
-    dueDate: data.dueDate ?? null,
+    ...(data.description !== undefined && { description: data.description }),
+    ...(data.dueDate !== undefined && { dueDate: data.dueDate }),
   });
 };
 
-export const updateTaskStatus = async (
-  userId: string,
-  taskId: string,
-  status: TaskStatus,
-) => {
+export const updateTaskStatus = async (userId: string, taskId: string, status: TaskStatus) => {
   const task = await getTask(userId, taskId);
   const membership = await getMembership(userId, task.projectId);
-  if (task.assignedTo !== userId && task.createdBy !== userId && membership?.role !== ProjectRole.OWNER) {
+  if (
+    task.assignedTo !== userId &&
+    task.createdBy !== userId &&
+    membership?.role !== ProjectRole.OWNER
+  ) {
     throw new AppError(ErrorCode.FORBIDDEN, 'Not allowed to update this task status', 403);
   }
   return repository.update(taskId, { status });

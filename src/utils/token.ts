@@ -10,8 +10,8 @@ export interface TokenPayload {
 
 export const generateToken = (userId: string): string =>
   jwt.sign({ sub: userId, jti: uuid() }, env.JWT_SECRET, {
-    expiresIn: env.JWT_EXPIRES_IN,
-  } as any);
+    expiresIn: env.JWT_EXPIRES_IN as jwt.SignOptions['expiresIn'],
+  });
 
 export const verifyToken = (token: string): TokenPayload =>
   jwt.verify(token, env.JWT_SECRET) as TokenPayload;

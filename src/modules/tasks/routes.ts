@@ -22,7 +22,11 @@ router.get(
   '/',
   validate(taskQuerySchema),
   asyncHandler(async (req, res) => {
-    const result = await service.listProjectTasks(req.user!.id, req.params.projectId, req.query as any);
+    const result = await service.listProjectTasks(
+      req.user!.id,
+      req.params.projectId,
+      req.query as unknown as Parameters<typeof service.listProjectTasks>[2],
+    );
     res.json(result);
   }),
 );

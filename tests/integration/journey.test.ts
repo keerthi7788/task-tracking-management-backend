@@ -25,11 +25,9 @@ afterAll(async () => {
 describe('Task Tracking API journey', () => {
   let tokenA: string;
   let tokenB: string;
-  let userAId: string;
   let userBId: string;
   let projectId: string;
   let taskId: string;
-  let commentId: string;
 
   it('registers user A and B', async () => {
     const resA = await request(app)
@@ -37,7 +35,6 @@ describe('Task Tracking API journey', () => {
       .send({ name: 'Alice', email: 'alice@example.com', password: 'Password123' })
       .expect(201);
     tokenA = resA.body.token;
-    userAId = resA.body.user.id;
     expect(resA.body.user.email).toBe('alice@example.com');
 
     const resB = await request(app)
@@ -94,7 +91,11 @@ describe('Task Tracking API journey', () => {
     const res = await request(app)
       .post(`/api/v1/projects/${projectId}/tasks`)
       .set('Authorization', `Bearer ${tokenA}`)
-      .send({ title: 'Test Task', description: 'Task description', dueDate: new Date().toISOString() })
+      .send({
+        title: 'Test Task',
+        description: 'Task description',
+        dueDate: new Date().toISOString(),
+      })
       .expect(201);
     taskId = res.body.id;
     expect(res.body.title).toBe('Test Task');
@@ -149,7 +150,6 @@ describe('Task Tracking API journey', () => {
       .set('Authorization', `Bearer ${tokenB}`)
       .send({ content: 'Great work' })
       .expect(201);
-    commentId = res.body.id;
     expect(res.body.content).toBe('Great work');
   });
 
